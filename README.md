@@ -26,6 +26,25 @@ The Milk Production Management Application is designed to streamline and automat
     - Record the total daily milk production, capturing the date and the quantity of milk produced in liters.
     - Facilitate monitoring of milk production trends over time.
 
+5.  **Dashboard (home page):**
+
+    - Key figures at a glance: herd size by breed, average daily milk with its trend, births and health checks of the last 30 days.
+    - Interactive milk production chart (last 30 records) and a herd-by-breed chart.
+    - Recent activity feed across births, medical reports and milk collections.
+
+6.  **Export to CSV:**
+
+    - Every list (cows, medical reports, births, milk productions) can be downloaded as a CSV file that opens directly in Excel, with the current sort and filter applied.
+
+7.  **Server-side validation:**
+
+    - Every create and update request is checked on the server: real dates (not in the future), a known breed, required text fields and a positive number of liters.
+    - Invalid forms show a clear message instead of adding a broken record.
+
+8.  **Demo data:**
+
+    - `npm run seed` (in `Server/`) fills the app with realistic data dated relative to today: 24 cows, 45 days of milk, births and medical reports. It replaces the current data.
+
 ## Technologies Used
 
 ### Client-Side:
@@ -34,6 +53,7 @@ The Milk Production Management Application is designed to streamline and automat
 - **Redux:** Manages and centralizes application state, ensuring consistency across components.
 - **React-router-dom:** Handles client-side routing for a seamless user experience.
 - **Chakra UI:** Utilized for styling, ensuring a visually appealing and user-friendly design.
+- **Recharts:** Draws the dashboard charts.
 - **Vite:** Used as the build tool for fast and efficient development.
 
 ### Server-Side:
