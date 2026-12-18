@@ -5,6 +5,7 @@ const CustomNavLink = ({ route, text, setMenuVisibility }) => {
     <li>
       <NavLink
         to={route}
+        end={route === "/"}
         className={({ isActive }) =>
           isActive ? "nav-link-active nav-link" : "nav-link"
         }

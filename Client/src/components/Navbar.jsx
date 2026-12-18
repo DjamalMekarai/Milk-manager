@@ -19,7 +19,8 @@ const Navbar = () => {
     { route: "/productions", text: "Milk Productions" },
     { route: "/births", text: "Cows Births" },
     { route: "/tests", text: "Medical Reports " },
-    { route: "/", text: "Cows barn" },
+    { route: "/cows", text: "Cows barn" },
+    { route: "/", text: "Dashboard" },
   ];
 
   return (
@@ -51,7 +52,7 @@ const Navbar = () => {
         <Flex
           height="100%"
           maxWidth="1000px"
-          margin="0 220px"
+          margin="0 2rem"
           padding="0 2rem"
           display="flex"
           alignItems="center"

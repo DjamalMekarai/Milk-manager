@@ -61,6 +61,7 @@ header li + li {
   border-top: solid 2px transparent;
   transition: border 200ms;
   margin-left: 12px;
+  white-space: nowrap;
 }
 
 .nav-link:not(.nav-link-active):hover {
