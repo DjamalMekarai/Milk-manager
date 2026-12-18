@@ -12,6 +12,12 @@ import {
 } from "./productionsControllers";
 import { Box, Text } from "@chakra-ui/react";
 
+// "1840" -> "1,840 L"; values that are not numbers are shown as they are.
+const formatLiters = (value) => {
+  const liters = Number(value);
+  return value !== "" && Number.isFinite(liters) ? `${liters.toLocaleString("en-US")} L` : value;
+};
+
 const Productions = () => {
   const { productionsList, isLoading } = useSelector(
     (state) => state.productions
@@ -58,7 +64,7 @@ const Productions = () => {
   // generate the content (fields & values) of an item
   const contentItem = (production) => [
     { field: fields[0], value: production.productionDate },
-    { field: fields[1], value: production.milkAmount },
+    { field: fields[1], value: formatLiters(production.milkAmount) },
   ];
 
   const finalProductionsList = filterAndOrder(
@@ -116,6 +122,11 @@ const Productions = () => {
             setFilterByField={setFilterByField}
             filterByValue={filterByValue}
             setFilterByValue={setFilterByValue}
+            exportName="milk-productions"
+            exportItems={finalProductionsList.map((production) => [
+              { field: fields[0], value: production.productionDate },
+              { field: fields[1], value: production.milkAmount },
+            ])}
             addItem={() => {
               setProductionDate("");
               setMilkAmount("");

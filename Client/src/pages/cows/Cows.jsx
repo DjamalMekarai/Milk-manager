@@ -117,6 +117,8 @@ const Cows = () => {
             setFilterByField={setFilterByField}
             filterByValue={filterByValue}
             setFilterByValue={setFilterByValue}
+            exportName="cows"
+            exportItems={finalCowsList.map(contentItem)}
             addItem={() => {
               setNumber("");
               setEntryDate("");

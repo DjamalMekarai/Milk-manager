@@ -104,6 +104,8 @@ const Tests = () => {
             setFilterByField={setFilterByField}
             filterByValue={filterByValue}
             setFilterByValue={setFilterByValue}
+            exportName="medical-reports"
+            exportItems={finalTestsList.map(contentItem)}
             addItem={() => {
               setTestDate("");
               setDisease("");

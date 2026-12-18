@@ -1,7 +1,9 @@
 import OptionsInput from "./OptionsInput";
 import DateInput from "./DateInput";
 import TextInput from "./TextInput";
-import { Box, Button, Text } from "@chakra-ui/react";
+import { Box, Button, Flex, Text } from "@chakra-ui/react";
+import { LuDownload } from "react-icons/lu";
+import { exportCsv } from "../utils/exportCsv";
 
 const HeaderPage = ({
   textBtn,
@@ -14,6 +16,8 @@ const HeaderPage = ({
   filterByValue,
   setFilterByValue,
   addItem,
+  exportName,
+  exportItems = [],
 }) => {
   const generateInput = (field) => {
     switch (fieldsParameters[field].type) {
@@ -106,6 +110,25 @@ const HeaderPage = ({
           {filterByField ? generateInput(filterByField) : null}
         </Box>
       </Box>
+      <Flex gap="1.2rem" align="center">
+      {exportName && (
+        <Button
+          height="35px"
+          my="12px"
+          fontSize="14px"
+          variant="outline"
+          bg="white"
+          borderColor="hsl(191, 87%, 50%)"
+          color="hsl(191, 87%, 40%)"
+          borderRadius="md"
+          fontWeight="600"
+          leftIcon={<LuDownload />}
+          isDisabled={!exportItems.length}
+          onClick={() => exportCsv(exportName, exportItems)}
+        >
+          Export CSV
+        </Button>
+      )}
       <Button
         height="35px"
         my="12px"
@@ -121,6 +144,7 @@ const HeaderPage = ({
       >
         {textBtn}
       </Button>
+      </Flex>
     </Box>
   );
 };

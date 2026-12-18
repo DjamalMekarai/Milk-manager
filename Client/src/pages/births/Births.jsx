@@ -104,6 +104,8 @@ const Births = () => {
             setFilterByField={setFilterByField}
             filterByValue={filterByValue}
             setFilterByValue={setFilterByValue}
+            exportName="births"
+            exportItems={finalBirthsList.map(contentItem)}
             addItem={() => {
               setBirthDate("");
               setMomNumber("");
