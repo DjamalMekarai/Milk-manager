@@ -1,8 +1,10 @@
+import { parseResponse } from "../../utils/api";
 import {
   startLoading,
   addTest,
   updateTest,
   deleteTest,
+  getTestsList,
 } from "../../features/tests/testsSlice";
 
 // add a new test
@@ -19,10 +21,11 @@ export const addItem = (dispatch, itemInfos, setAddUpdate) => {
         "Content-Type": "application/json",
       },
     })
-      .then((res) => res.json())
+      .then(parseResponse)
       .then((test) => dispatch(addTest(test)))
       .catch((err) => {
-        console.log(err);
+        window.alert(err.message);
+        dispatch(getTestsList());
       });
 
     setAddUpdate({ type: "" });
@@ -43,10 +46,11 @@ export const updateItem = (dispatch, id, itemInfos, setAddUpdate) => {
         "Content-Type": "application/json",
       },
     })
-      .then((res) => res.json())
+      .then(parseResponse)
       .then((test) => dispatch(updateTest(test)))
       .catch((err) => {
-        console.log(err);
+        window.alert(err.message);
+        dispatch(getTestsList());
       });
 
     setAddUpdate({ type: "" });
@@ -64,10 +68,11 @@ export const deleteItem = (dispatch, id) => {
         "Content-Type": "application/json",
       },
     })
-      .then((res) => res.json())
+      .then(parseResponse)
       .then((test) => dispatch(deleteTest(test)))
       .catch((err) => {
-        console.log(err);
+        window.alert(err.message);
+        dispatch(getTestsList());
       });
   }
 };
@@ -94,7 +99,7 @@ export const filterAndOrder = (
 
   if (filterByField) {
     newTestList = newTestList.filter((test) =>
-      test[fetchFeilds(filterByField)].includes(filterByValue)
+      String(test[fetchFeilds(filterByField)]).includes(filterByValue)
     );
   }
 

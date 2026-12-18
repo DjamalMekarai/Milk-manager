@@ -1,8 +1,10 @@
+import { parseResponse } from "../../utils/api";
 import {
   startLoading,
   addCow,
   updateCow,
   deleteCow,
+  getCowsList,
 } from "../../features/cows/cowsSlice";
 
 // add a new cow
@@ -19,10 +21,11 @@ export const addItem = (dispatch, itemInfos, setAddUpdate) => {
         "Content-Type": "application/json",
       },
     })
-      .then((res) => res.json())
+      .then(parseResponse)
       .then((cow) => dispatch(addCow(cow)))
       .catch((err) => {
-        console.log(err);
+        window.alert(err.message);
+        dispatch(getCowsList());
       });
 
     setAddUpdate({ type: "" });
@@ -43,10 +46,11 @@ export const updateItem = (dispatch, id, itemInfos, setAddUpdate) => {
         "Content-Type": "application/json",
       },
     })
-      .then((res) => res.json())
+      .then(parseResponse)
       .then((cow) => dispatch(updateCow(cow)))
       .catch((err) => {
-        console.log(err);
+        window.alert(err.message);
+        dispatch(getCowsList());
       });
 
     setAddUpdate({ type: "" });
@@ -64,10 +68,11 @@ export const deleteItem = (dispatch, id) => {
         "Content-Type": "application/json",
       },
     })
-      .then((res) => res.json())
+      .then(parseResponse)
       .then((cow) => dispatch(deleteCow(cow)))
       .catch((err) => {
-        console.log(err);
+        window.alert(err.message);
+        dispatch(getCowsList());
       });
   }
 };
@@ -96,7 +101,7 @@ export const filterAndOrder = (
 
   if (filterByField) {
     newCowList = newCowList.filter((cow) =>
-      cow[fetchFeilds(filterByField)].includes(filterByValue)
+      String(cow[fetchFeilds(filterByField)]).includes(filterByValue)
     );
   }
 

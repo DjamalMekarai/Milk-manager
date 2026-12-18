@@ -1,8 +1,10 @@
+import { parseResponse } from "../../utils/api";
 import {
   startLoading,
   addBirth,
   updateBirth,
   deleteBirth,
+  getBirthsList,
 } from "../../features/births/birthsSlice";
 
 // add a new birth
@@ -19,10 +21,11 @@ export const addItem = (dispatch, itemInfos, setAddUpdate) => {
         "Content-Type": "application/json",
       },
     })
-      .then((res) => res.json())
+      .then(parseResponse)
       .then((birth) => dispatch(addBirth(birth)))
       .catch((err) => {
-        console.log(err);
+        window.alert(err.message);
+        dispatch(getBirthsList());
       });
 
     setAddUpdate({ type: "" });
@@ -43,10 +46,11 @@ export const updateItem = (dispatch, id, itemInfos, setAddUpdate) => {
         "Content-Type": "application/json",
       },
     })
-      .then((res) => res.json())
+      .then(parseResponse)
       .then((birth) => dispatch(updateBirth(birth)))
       .catch((err) => {
-        console.log(err);
+        window.alert(err.message);
+        dispatch(getBirthsList());
       });
 
     setAddUpdate({ type: "" });
@@ -64,10 +68,11 @@ export const deleteItem = (dispatch, id) => {
         "Content-Type": "application/json",
       },
     })
-      .then((res) => res.json())
+      .then(parseResponse)
       .then((birth) => dispatch(deleteBirth(birth)))
       .catch((err) => {
-        console.log(err);
+        window.alert(err.message);
+        dispatch(getBirthsList());
       });
   }
 };
@@ -94,7 +99,7 @@ export const filterAndOrder = (
 
   if (filterByField) {
     newBirthList = newBirthList.filter((birth) =>
-      birth[fetchFeilds(filterByField)].includes(filterByValue)
+      String(birth[fetchFeilds(filterByField)]).includes(filterByValue)
     );
   }
 

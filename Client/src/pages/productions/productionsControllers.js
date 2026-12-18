@@ -1,8 +1,10 @@
+import { parseResponse } from "../../utils/api";
 import {
   startLoading,
   addProduction,
   updateProduction,
   deleteProduction,
+  getProductionsList,
 } from "../../features/productions/productionsSlice";
 
 // add a new production
@@ -19,10 +21,11 @@ export const addItem = (dispatch, itemInfos, setAddUpdate) => {
         "Content-Type": "application/json",
       },
     })
-      .then((res) => res.json())
+      .then(parseResponse)
       .then((production) => dispatch(addProduction(production)))
       .catch((err) => {
-        console.log(err);
+        window.alert(err.message);
+        dispatch(getProductionsList());
       });
 
     setAddUpdate({ type: "" });
@@ -43,10 +46,11 @@ export const updateItem = (dispatch, id, itemInfos, setAddUpdate) => {
         "Content-Type": "application/json",
       },
     })
-      .then((res) => res.json())
+      .then(parseResponse)
       .then((production) => dispatch(updateProduction(production)))
       .catch((err) => {
-        console.log(err);
+        window.alert(err.message);
+        dispatch(getProductionsList());
       });
 
     setAddUpdate({ type: "" });
@@ -64,10 +68,11 @@ export const deleteItem = (dispatch, id) => {
         "Content-Type": "application/json",
       },
     })
-      .then((res) => res.json())
+      .then(parseResponse)
       .then((production) => dispatch(deleteProduction(production)))
       .catch((err) => {
-        console.log(err);
+        window.alert(err.message);
+        dispatch(getProductionsList());
       });
   }
 };
@@ -94,7 +99,7 @@ export const filterAndOrder = (
 
   if (filterByField) {
     newProductionList = newProductionList.filter((production) =>
-      production[fetchFeilds(filterByField)].includes(filterByValue)
+      String(production[fetchFeilds(filterByField)]).includes(filterByValue)
     );
   }
 
