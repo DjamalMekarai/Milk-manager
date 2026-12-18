@@ -6,16 +6,18 @@ const {
   deleteCow,
 } = require("../controllers/cowsControllers");
 
+const { validateCow } = require("../middleware/validate");
+
 const router = express.Router();
 
 // get cows informations
 router.get("/", getCowsInfos);
 
 // add a cow
-router.post("/", addCow);
+router.post("/", validateCow, addCow);
 
 // update a cow
-router.patch("/:id", updateCow);
+router.patch("/:id", validateCow, updateCow);
 
 // delete a cow
 router.delete("/:id", deleteCow);
